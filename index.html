@@ -1,0 +1,28 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily stock scanner</title>
+<style>
+:root{color-scheme:light dark;font-family:system-ui,sans-serif}
+body{margin:0;padding:12px;max-width:720px;margin-inline:auto}
+.f{display:flex;flex-wrap:wrap;gap:8px}input,select{padding:8px;font-size:16px;min-width:0;flex:1 1 40%}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+td,th{padding:8px 4px;text-align:right;border-bottom:1px solid #8884}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere}
+.up{color:#0a8f4d}.dn{color:#d33}
+</style>
+<h1>Stock scanner</h1><p id="info">Data load ho raha hai…</p>
+<div class="f">
+<select id="mode"><option value="g">Top gainers</option><option value="l">Top losers</option><option value="v">Sabse zyada turnover</option></select>
+<input id="q" placeholder="Symbol search">
+<input id="price" type="number" placeholder="Min price (₹)">
+<input id="turn" type="number" value="100" placeholder="Min turnover (lakh)" aria-label="Min turnover, lakh">
+</div>
+<table><thead><tr><th>Symbol</th><th>Price</th><th>Change</th><th>Delivery</th></tr></thead><tbody id="b"></tbody></table>
+<script>
+let D;const $=id=>document.getElementById(id);
+function draw(){if(!D)return;const m=$("mode").value,q=$("q").value.toUpperCase();
+const r=D.rows.filter(x=>x.s.includes(q)&&x.p>=+$("price").value&&x.t>=+$("turn").value&&(m=="g"?x.c>0:m=="l"?x.c<0:true))
+.sort((a,b)=>m=="g"?b.c-a.c:m=="l"?a.c-b.c:b.t-a.t).slice(0,200);
+$("info").textContent=`${D.date} ka closing data, ${r.length} stocks`;
+$("b").innerHTML=r.map(x=>`<tr><td>${x.s}</td><td>${x.p.toFixed(2)}</td><td class="${x.c<0?"dn":"up"}">${x.c}%</td><td>${x.d==null?"–":x.d+"%"}</td></tr>`).join("")}
+document.querySelectorAll("input,select").forEach(e=>e.oninput=draw);
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;draw()}).catch(()=>$("info").textContent="data.json nahi mila. Pehle scanner.py chalayein.");
+</script>
