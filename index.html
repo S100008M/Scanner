@@ -10,7 +10,7 @@ h1{margin:0;font-size:30px;font-weight:800}#date{margin:0 0 12px;opacity:.85}
 #breadth{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#fff3}#au{background:#39c98a}#ad{background:#ff6b7d}
 #count{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
 main{padding:12px}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:12px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--line);padding:4px;border-radius:12px}
 button,input{font:inherit;color:inherit;border:0;min-width:0}
 button{background:none;padding:9px 4px;border-radius:9px;font-weight:600;cursor:pointer}
 button[aria-pressed=true]{background:var(--card)}
@@ -26,16 +26,16 @@ small{display:block;color:var(--mute)}.r{text-align:right;font-weight:600}
 </style></head><body>
 <header><div><h1>Stock Scanner</h1><p id="date">Data load ho raha hai…</p><div id="breadth"><span id="au"></span><span id="ad"></span></div><div id="count"><span id="nu"></span><span id="nd"></span></div></div></header>
 <main>
-<div class="tabs"><button data-m="g" aria-pressed="true">Gainers</button><button data-m="l" aria-pressed="false">Losers</button><button data-m="v" aria-pressed="false">Turnover</button></div>
+<div class="tabs"><button data-m="g" aria-pressed="true">Gainers</button><button data-m="l" aria-pressed="false">Losers</button><button data-m="v" aria-pressed="false">Turnover</button><button data-m="x" aria-pressed="false">Volume</button></div>
 <div class="f"><label>Stock khojein<input id="q"></label><label>Min price ₹<input id="price" type="number"></label><label>Min lakh<input id="turn" type="number" value="100"></label></div>
 <ul id="list"></ul>
 </main>
 <script>
 let D,M="g";const $=i=>document.getElementById(i);
 function draw(){if(!D)return;const q=$("q").value.toUpperCase();
-const r=D.rows.filter(x=>x.s.includes(q)&&x.p>=+$("price").value&&x.t>=+$("turn").value&&(M=="g"?x.c>0:M=="l"?x.c<0:true))
-.sort((a,b)=>M=="g"?b.c-a.c:M=="l"?a.c-b.c:b.t-a.t).slice(0,200);
-$("list").innerHTML=r.map(x=>`<li><div><a href="https://www.screener.in/company/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener">${x.s}</a><small>Delivery ${x.d==null?"–":x.d+"%"}</small><div class="m"><i style="width:${x.d||0}%"></i></div></div><div class="r">₹${x.p.toFixed(2)}<div class="${x.c<0?"dn":"up"}">${x.c>0?"▲ +":x.c<0?"▼ ":""}${x.c.toFixed(2)}%</div></div></li>`).join("")||"<li>Koi stock nahi mila. Filter kam karke dekhein.</li>"}
+const r=D.rows.filter(x=>x.s.includes(q)&&x.p>=+$("price").value&&x.t>=+$("turn").value&&(M=="g"?x.c>0:M=="l"?x.c<0:M=="x"?x.x>=2:true))
+.sort((a,b)=>M=="g"?b.c-a.c:M=="l"?a.c-b.c:M=="x"?b.x-a.x:b.t-a.t).slice(0,200);
+$("list").innerHTML=r.map(x=>`<li><div><a href="https://www.screener.in/company/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener">${x.s}</a><small>Delivery ${x.d==null?"–":x.d+"%"} · Volume ${x.x==null?"–":x.x+"x"}</small><div class="m"><i style="width:${x.d||0}%"></i></div></div><div class="r">₹${x.p.toFixed(2)}<div class="${x.c<0?"dn":"up"}">${x.c>0?"▲ +":x.c<0?"▼ ":""}${x.c.toFixed(2)}%</div></div></li>`).join("")||"<li>Koi stock nahi mila. Filter kam karke dekhein.</li>"}
 document.querySelectorAll("input").forEach(e=>e.oninput=draw);
 document.querySelectorAll("button").forEach(b=>b.onclick=()=>{M=b.dataset.m;document.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o==b));draw()});
 fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;
