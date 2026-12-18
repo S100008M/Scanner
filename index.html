@@ -1,28 +1,46 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Daily stock scanner</title>
+<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Stock Scanner</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;font-family:system-ui,sans-serif}
-body{margin:0;padding:12px;max-width:720px;margin-inline:auto}
-.f{display:flex;flex-wrap:wrap;gap:8px}input,select{padding:8px;font-size:16px;min-width:0;flex:1 1 40%}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
-td,th{padding:8px 4px;text-align:right;border-bottom:1px solid #8884}td:first-child,th:first-child{text-align:left;overflow-wrap:anywhere}
-.up{color:#0a8f4d}.dn{color:#d33}
-</style>
-<h1>Stock scanner</h1><p id="info">Data load ho raha hai…</p>
-<div class="f">
-<select id="mode"><option value="g">Top gainers</option><option value="l">Top losers</option><option value="v">Sabse zyada turnover</option></select>
-<input id="q" placeholder="Symbol search">
-<input id="price" type="number" placeholder="Min price (₹)">
-<input id="turn" type="number" value="100" placeholder="Min turnover (lakh)" aria-label="Min turnover, lakh">
-</div>
-<table><thead><tr><th>Symbol</th><th>Price</th><th>Change</th><th>Delivery</th></tr></thead><tbody id="b"></tbody></table>
+:root{color-scheme:light dark;--bg:#eef1f7;--card:#fff;--ink:#14213d;--mute:#5d6880;--line:#dbe0ea;--head:#1d3a8a;--up:#087a4b;--dn:#c2283c;--bar:#e3a008}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1628;--card:#17223a;--ink:#eef1f8;--mute:#9aa6c0;--line:#283553;--head:#1b2f6b;--up:#39c98a;--dn:#ff6b7d;--bar:#f0b429}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Mukta,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--head);color:#fff;padding:18px 16px}header>div,main{max-width:680px;margin:auto}
+h1{margin:0;font-size:30px;font-weight:800}#date{margin:0 0 12px;opacity:.85}
+#breadth{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#fff3}#au{background:#39c98a}#ad{background:#ff6b7d}
+#count{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
+main{padding:12px}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--line);padding:4px;border-radius:12px}
+button,input{font:inherit;color:inherit;border:0;min-width:0}
+button{background:none;padding:9px 4px;border-radius:9px;font-weight:600;cursor:pointer}
+button[aria-pressed=true]{background:var(--card)}
+.f{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:10px 0}
+label{font-size:13px;color:var(--mute)}input{display:block;width:100%;background:var(--card);padding:8px 10px;border-radius:8px;font-size:16px;color:var(--ink)}
+:focus-visible{outline:2px solid var(--bar)}
+ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:12px}
+li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}li:first-child{border:0}
+li>div{min-width:0}a{color:inherit;text-decoration:none;font-weight:800;font-size:17px;overflow-wrap:anywhere}
+small{display:block;color:var(--mute)}.r{text-align:right;font-weight:600}
+.m{width:110px;height:5px;border-radius:3px;background:var(--line);margin-top:4px}.m i{display:block;height:100%;border-radius:3px;background:var(--bar)}
+.up{color:var(--up)}.dn{color:var(--dn)}
+</style></head><body>
+<header><div><h1>Stock Scanner</h1><p id="date">Data load ho raha hai…</p><div id="breadth"><span id="au"></span><span id="ad"></span></div><div id="count"><span id="nu"></span><span id="nd"></span></div></div></header>
+<main>
+<div class="tabs"><button data-m="g" aria-pressed="true">Gainers</button><button data-m="l" aria-pressed="false">Losers</button><button data-m="v" aria-pressed="false">Turnover</button></div>
+<div class="f"><label>Stock khojein<input id="q"></label><label>Min price ₹<input id="price" type="number"></label><label>Min lakh<input id="turn" type="number" value="100"></label></div>
+<ul id="list"></ul>
+</main>
 <script>
-let D;const $=id=>document.getElementById(id);
-function draw(){if(!D)return;const m=$("mode").value,q=$("q").value.toUpperCase();
-const r=D.rows.filter(x=>x.s.includes(q)&&x.p>=+$("price").value&&x.t>=+$("turn").value&&(m=="g"?x.c>0:m=="l"?x.c<0:true))
-.sort((a,b)=>m=="g"?b.c-a.c:m=="l"?a.c-b.c:b.t-a.t).slice(0,200);
-$("info").textContent=`${D.date} ka closing data, ${r.length} stocks`;
-$("b").innerHTML=r.map(x=>`<tr><td>${x.s}</td><td>${x.p.toFixed(2)}</td><td class="${x.c<0?"dn":"up"}">${x.c}%</td><td>${x.d==null?"–":x.d+"%"}</td></tr>`).join("")}
-document.querySelectorAll("input,select").forEach(e=>e.oninput=draw);
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;draw()}).catch(()=>$("info").textContent="data.json nahi mila. Pehle scanner.py chalayein.");
-</script>
+let D,M="g";const $=i=>document.getElementById(i);
+function draw(){if(!D)return;const q=$("q").value.toUpperCase();
+const r=D.rows.filter(x=>x.s.includes(q)&&x.p>=+$("price").value&&x.t>=+$("turn").value&&(M=="g"?x.c>0:M=="l"?x.c<0:true))
+.sort((a,b)=>M=="g"?b.c-a.c:M=="l"?a.c-b.c:b.t-a.t).slice(0,200);
+$("list").innerHTML=r.map(x=>`<li><div><a href="https://www.screener.in/company/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener">${x.s}</a><small>Delivery ${x.d==null?"–":x.d+"%"}</small><div class="m"><i style="width:${x.d||0}%"></i></div></div><div class="r">₹${x.p.toFixed(2)}<div class="${x.c<0?"dn":"up"}">${x.c>0?"▲ +":x.c<0?"▼ ":""}${x.c.toFixed(2)}%</div></div></li>`).join("")||"<li>Koi stock nahi mila. Filter kam karke dekhein.</li>"}
+document.querySelectorAll("input").forEach(e=>e.oninput=draw);
+document.querySelectorAll("button").forEach(b=>b.onclick=()=>{M=b.dataset.m;document.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o==b));draw()});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;
+const u=j.rows.filter(x=>x.c>0).length,d=j.rows.filter(x=>x.c<0).length;
+$("date").textContent=new Date(j.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" ka closing data";
+$("au").style.width=u/(u+d)*100+"%";$("ad").style.width=d/(u+d)*100+"%";
+$("nu").textContent=u+" stocks chadhe";$("nd").textContent=d+" gire";draw()}).catch(()=>$("date").textContent="Data load nahi hua. Page refresh karein.");
+</script></body></html>
