@@ -51,6 +51,14 @@ small.sub{display:block;color:var(--mute);font-weight:400;font-size:12px}
 @keyframes ri{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .an .r{animation:ri .4s both;animation-delay:calc(var(--i)*30ms)}
 @media(prefers-reduced-motion:reduce){.an .r,.sk{animation:none}}
+[hidden]{display:none!important}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--card);border:1px solid var(--line);padding:4px;border-radius:14px;margin-top:14px}
+.tabs button{background:none;padding:9px;border-radius:10px;font-weight:600;cursor:pointer}
+.tabs button[aria-pressed=true]{background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1405}
+.stp{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:10px 0;box-shadow:var(--sh)}
+.stp h3{margin:0 0 4px;font-size:15px;color:var(--gold)}.stp p{margin:0 0 10px;color:var(--mute);font-size:12.5px}
+.stp .g{padding:0}.stp select{width:100%;background:var(--field);border:1px solid var(--line);padding:8px;border-radius:10px;color:inherit;font:inherit}
+.fun{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}.fun .tile b{font-size:22px;color:var(--gold)}
 footer{margin-top:26px;padding:20px 0 34px;text-align:center;color:var(--mute);font-size:12.5px;border-top:1px solid var(--line)}
 .so{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:14px}
 .so a{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:var(--card);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:18px;border-radius:50%;transition:.15s}
@@ -62,10 +70,19 @@ footer p{margin:6px 0}
 <p id="date">Loading…</p>
 <div class="st"><div class="tile"><span>Chadhe</span><b id="s-up">–</b></div><div class="tile"><span>Gire</span><b id="s-dn">–</b></div><div class="tile"><span>Top gainer</span><b id="s-g">–</b></div><div class="tile"><span>Top volume</span><b id="s-v">–</b></div></div>
 <div id="breadth"><span id="au"></span><span id="ad"></span></div></div>
-<div class="pre" id="pre"></div>
+<div class="tabs" id="tabs"><button aria-pressed="true" data-v="v1">Scanner</button><button aria-pressed="false" data-v="v2">Strategy</button></div>
+<div id="v1"><div class="pre" id="pre"></div>
 <details id="fd"><summary><span><i class="fa-solid fa-sliders"></i>Filters</span><b id="fc">0</b></summary><div class="g" id="g"></div><div class="s"><input id="q" placeholder="Search symbol…" aria-label="Search symbol"></div></details>
 <div id="n">&nbsp;</div>
 <div class="t"><div class="h" id="h"><span>Stock</span><span data-k="p">Price</span><span data-k="c">Chg %</span><span data-k="x">Vol ×</span></div><div id="rows"><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div><div class="sk"></div></div></div>
+<div id="v2" hidden>
+<div class="stp"><h3>Step 1 · Universe</h3><p>Sabse zyada traded stocks se shuru karein (liquid stocks).</p><div class="g"><div><label>Top N (turnover se)</label><input id="st-n" type="number" value="500"></div><div><label>Min price ₹</label><input id="st-px" type="number" value="20"></div></div></div>
+<div class="stp"><h3>Step 2 · Valuation</h3><p>Data apne aap aata hai (Yahoo Finance se, roz kuch stocks ka naya). Khali box = wo shart nahi.</p><p id="st-m"></p><div class="g"><div><label>Max P/E</label><input id="st-pe" type="number" value="25"></div><div><label>Max P/B</label><input id="st-pb" type="number" value="4"></div><div><label>Min ROE %</label><input id="st-roe" type="number" value="15"></div><div><label>Max Debt/Equity</label><input id="st-de" type="number" value="1"></div></div></div>
+<div class="stp"><h3>Step 3 · Momentum</h3><p>Jo valuation mein pass hue, unme se sabse tez chadhne wale.</p><div class="g"><div><label>Momentum kis se</label><select id="st-b"><option value="r12">12 mahine return</option><option value="r6">6 mahine return</option><option value="b">3+6+12 mahine ka ausat</option></select></div><div><label>Kitne stocks</label><input id="st-top" type="number" value="20"></div></div></div>
+<div class="fun"><div class="tile"><span>Universe</span><b id="f1">–</b></div><div class="tile"><span>Valuation ke baad</span><b id="f2">–</b></div><div class="tile"><span>Final</span><b id="f3">–</b></div></div>
+<div class="t"><div class="h" style="grid-template-columns:minmax(0,2fr) 1fr 1fr 1fr"><span>Stock</span><span>3M</span><span>6M</span><span>12M</span></div><div id="st-r"></div></div>
+<p style="color:var(--mute);font-size:12px;margin-top:10px">Ye sirf screening ka natija hai, kharidne-bechne ki salah nahi. Returns split/bonus ke hisaab se adjust nahi hote, to kisi bade girne wale stock ko jaanch lijiye.</p>
+</div>
 <footer><div class="so" id="so"></div><p id="owner"></p><p>Data source: NSE end-of-day bhavcopy. This website is for educational and informational purposes only. It is not investment advice or a recommendation to buy or sell any security. Please do your own research or consult a SEBI-registered adviser before investing.</p></footer>
 </div>
 <script>
@@ -104,7 +121,21 @@ $("rows").innerHTML=r.slice(0,LIM).map((x,i)=>`<div class="r" style="--i:${Math.
 if(r.length>LIM)$("rows").insertAdjacentHTML("beforeend",`<button class="more" id="mo">Aur ${Math.min(100,r.length-LIM)} dikhayein</button>`),$("mo").onclick=()=>{LIM+=100;AN=false;draw()};
 AN=false}
 document.querySelectorAll("input").forEach(e=>e.oninput=()=>{LIM=100;PRE="";chips();draw()});
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;reset();
+
+// ===== Strategy =====
+let V=null;
+$("tabs").onclick=e=>{const v=e.target.dataset.v;if(!v)return;["v1","v2"].forEach(i=>$(i).hidden=i!=v);document.querySelectorAll("#tabs button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.v==v));if(v=="v2")strat()};
+document.querySelectorAll("#v2 input[type=number],#v2 select").forEach(e=>e.oninput=strat);
+function strat(){if(!D)return;const g=k=>$(k).value===""?null:+$(k).value,B=$("st-b").value,L={pe:g("st-pe"),pb:g("st-pb"),roe:g("st-roe"),de:g("st-de")};
+const U=D.rows.filter(x=>x.p>=(g("st-px")||0)).sort((a,b)=>b.t-a.t).slice(0,g("st-n")||500);
+const on=V&&Object.values(L).some(v=>v!=null);
+const W=on?U.filter(x=>{const v=V[x.s];return v&&(L.pe==null||(v.pe>0&&v.pe<=L.pe))&&(L.pb==null||(v.pb!=null&&v.pb<=L.pb))&&(L.roe==null||(v.roe!=null&&v.roe>=L.roe))&&(L.de==null||(v.de!=null&&v.de<=L.de))}):U;
+const mom=x=>B=="b"?(x.r3==null||x.r6==null||x.r12==null?null:(x.r3+x.r6+x.r12)/3):x[B];
+const M=W.filter(x=>mom(x)>0).sort((a,b)=>mom(b)-mom(a)).slice(0,g("st-top")||20);
+$("f1").textContent=U.length;$("f2").textContent=on?W.length:"skip";$("f3").textContent=M.length;
+const pc=v=>v==null?"–":`<span class="pill ${v<0?"dn":"up"}">${v>0?"+":""}${v.toFixed(0)}%</span>`;
+$("st-r").innerHTML=M.map((x,i)=>{const v=V&&V[x.s];return `<div class="r" style="grid-template-columns:minmax(0,2fr) 1fr 1fr 1fr"><div><a href="https://www.screener.in/company/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener">${i+1}. ${esc(x.s)}</a><small class="sub">₹${x.p.toFixed(2)}${v&&v.pe!=null?" · PE "+v.pe:""}${v&&v.pb!=null?" · PB "+v.pb:""}</small></div><div>${pc(x.r3)}</div><div>${pc(x.r6)}</div><div>${pc(x.r12)}</div></div>`}).join("")||'<div class="e">Koi stock nahi mila. Shartein halki karke dekhein. Momentum ka data pehli baar Run workflow ke baad aata hai.</div>'}
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;reset();V=j.fund&&Object.keys(j.fund).length?j.fund:null;$("st-m").textContent=V?Object.keys(V).length+" stocks ka valuation data juda hua hai.":"Valuation data abhi taiyar nahi hai, kuch din mein apne aap bharega.";
 $("t-min").value=1;const up=j.rows.filter(x=>x.c>0).length,dn=j.rows.filter(x=>x.c<0).length;
 $("date").textContent=new Date(j.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" · closing data";
 $("au").style.width=up/(up+dn)*100+"%";$("ad").style.width=dn/(up+dn)*100+"%";
@@ -112,5 +143,5 @@ $("s-up").textContent=up;$("s-dn").textContent=dn;
 const liq=j.rows.filter(x=>x.t>=100),g=liq.reduce((a,b)=>b.c>a.c?b:a,liq[0]),v=liq.filter(x=>x.x!=null).reduce((a,b)=>b.x>a.x?b:a,{x:-1});
 if(g)$("s-g").innerHTML=`${esc(g.s)}<small class="up pill">+${g.c.toFixed(1)}%</small>`;
 if(v.s)$("s-v").innerHTML=`${esc(v.s)}<small class="hot">${fx(v.x)}</small>`;
-AN=true;draw()}).catch(()=>{$("date").textContent="Data load nahi hua. Page refresh karein.";$("rows").innerHTML=""});
+AN=true;draw();strat()}).catch(()=>{$("date").textContent="Data load nahi hua. Page refresh karein.";$("rows").innerHTML=""});
 </script></body></html>
