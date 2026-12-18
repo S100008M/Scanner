@@ -1,46 +1,66 @@
-<!doctype html><html lang="hi-Latn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Stock Scanner</title>
 <link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:#eef1f7;--card:#fff;--ink:#14213d;--mute:#5d6880;--line:#dbe0ea;--head:#1d3a8a;--up:#087a4b;--dn:#c2283c;--bar:#e3a008}
-@media(prefers-color-scheme:dark){:root{--bg:#0e1628;--card:#17223a;--ink:#eef1f8;--mute:#9aa6c0;--line:#283553;--head:#1b2f6b;--up:#39c98a;--dn:#ff6b7d;--bar:#f0b429}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 Mukta,system-ui,sans-serif;font-variant-numeric:tabular-nums}
-header{background:var(--head);color:#fff;padding:18px 16px}header>div,main{max-width:680px;margin:auto}
-h1{margin:0;font-size:30px;font-weight:800}#date{margin:0 0 12px;opacity:.85}
-#breadth{display:flex;height:10px;border-radius:5px;overflow:hidden;background:#fff3}#au{background:#39c98a}#ad{background:#ff6b7d}
-#count{display:flex;justify-content:space-between;font-size:14px;margin-top:4px}
-main{padding:12px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:var(--line);padding:4px;border-radius:12px}
-button,input{font:inherit;color:inherit;border:0;min-width:0}
-button{background:none;padding:9px 4px;border-radius:9px;font-weight:600;cursor:pointer}
-button[aria-pressed=true]{background:var(--card)}
-.f{display:grid;grid-template-columns:2fr 1fr 1fr;gap:8px;margin:10px 0}
-label{font-size:13px;color:var(--mute)}input{display:block;width:100%;background:var(--card);padding:8px 10px;border-radius:8px;font-size:16px;color:var(--ink)}
-:focus-visible{outline:2px solid var(--bar)}
-ul{list-style:none;margin:0;padding:0;background:var(--card);border-radius:12px}
-li{display:flex;justify-content:space-between;gap:12px;padding:11px 14px;border-top:1px solid var(--line)}li:first-child{border:0}
-li>div{min-width:0}a{color:inherit;text-decoration:none;font-weight:800;font-size:17px;overflow-wrap:anywhere}
-small{display:block;color:var(--mute)}.r{text-align:right;font-weight:600}
-.m{width:110px;height:5px;border-radius:3px;background:var(--line);margin-top:4px}.m i{display:block;height:100%;border-radius:3px;background:var(--bar)}
-.up{color:var(--up)}.dn{color:var(--dn)}
+:root{color-scheme:light dark;--bg:#eef1f7;--card:#fff;--ink:#14213d;--mute:#5d6880;--line:#dbe0ea;--head:#12296b;--up:#087a4b;--dn:#c2283c;--acc:#e3a008;--field:#f4f6fb}
+@media(prefers-color-scheme:dark){:root{--bg:#0b1324;--card:#141f38;--ink:#eef1f8;--mute:#9aa6c0;--line:#263352;--head:#13245a;--up:#39c98a;--dn:#ff6b7d;--acc:#f0b429;--field:#0e182e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 Mukta,system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:var(--head);color:#fff;padding:16px}header>div,main{max-width:760px;margin:auto}
+h1{margin:0;font-size:26px;font-weight:800}#date{margin:0 0 10px;opacity:.85;font-size:14px}
+#breadth{display:flex;height:8px;border-radius:4px;overflow:hidden;background:#fff3}#au{background:#39c98a}#ad{background:#ff6b7d}
+#count{display:flex;justify-content:space-between;font-size:13px;margin-top:4px}
+main{padding:12px}button,input{font:inherit;color:inherit;border:0;min-width:0}
+.pre{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.pre button{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;cursor:pointer}
+.pre button:hover{border-color:var(--acc)}
+details{background:var(--card);border-radius:12px;margin:10px 0;border:1px solid var(--line)}
+summary{padding:11px 14px;font-weight:600;cursor:pointer;display:flex;justify-content:space-between;list-style:none}
+summary b{background:var(--acc);color:#14213d;border-radius:999px;padding:0 9px;font-size:13px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;padding:2px 14px 14px}
+.g>div{display:grid;grid-template-columns:1fr 1fr;gap:6px}.g label{grid-column:1/3;font-size:13px;color:var(--mute);font-weight:600}
+input{width:100%;background:var(--field);border:1px solid var(--line);padding:7px 9px;border-radius:8px;font-size:15px}
+.s{padding:0 14px 12px}.s input{width:100%}
+:focus-visible{outline:2px solid var(--acc)}
+.t{background:var(--card);border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.h,.r{display:grid;grid-template-columns:minmax(0,2.1fr) 1fr 1fr .8fr;gap:8px;padding:10px 14px;align-items:center}
+.h{background:var(--field);font-size:12px;font-weight:800;color:var(--mute);text-transform:uppercase;position:sticky;top:0}
+.h span{cursor:pointer;text-align:right;user-select:none}.h span:first-child{text-align:left;cursor:default}.h .on{color:var(--acc)}
+.r{border-top:1px solid var(--line)}.r>div:not(:first-child){text-align:right;font-weight:600}
+.r a{color:inherit;text-decoration:none;font-weight:800;font-size:16px;overflow-wrap:anywhere}
+small{display:block;color:var(--mute);font-weight:400;font-size:12px}
+.up{color:var(--up)}.dn{color:var(--dn)}.hot{color:var(--acc)}
+.more{display:block;width:100%;padding:12px;background:none;font-weight:600;color:var(--acc);cursor:pointer;border-top:1px solid var(--line)}
+#n{margin:10px 2px 6px;color:var(--mute);font-size:13px}.e{padding:22px;text-align:center;color:var(--mute)}
 </style></head><body>
-<header><div><h1>Stock Scanner</h1><p id="date">Data load ho raha hai…</p><div id="breadth"><span id="au"></span><span id="ad"></span></div><div id="count"><span id="nu"></span><span id="nd"></span></div></div></header>
+<header><div><h1>Stock Scanner</h1><p id="date">Loading data…</p><div id="breadth"><span id="au"></span><span id="ad"></span></div><div id="count"><span id="nu"></span><span id="nd"></span></div></div></header>
 <main>
-<div class="tabs"><button data-m="g" aria-pressed="true">Gainers</button><button data-m="l" aria-pressed="false">Losers</button><button data-m="v" aria-pressed="false">Turnover</button><button data-m="x" aria-pressed="false">Volume</button></div>
-<div class="f"><label>Stock khojein<input id="q"></label><label>Min price ₹<input id="price" type="number"></label><label>Min lakh<input id="turn" type="number" value="100"></label></div>
-<ul id="list"></ul>
+<div class="pre" id="pre"></div>
+<details id="fd"><summary>Filters <b id="fc">0</b></summary><div class="g" id="g"></div><div class="s"><input id="q" placeholder="Search symbol…" aria-label="Search symbol"></div></details>
+<div id="n"></div><div class="t"><div class="h" id="h"><span>Stock</span><span data-k="p">Price</span><span data-k="c">Chg %</span><span data-k="x">Vol ×</span></div><div id="rows"></div></div>
 </main>
 <script>
-let D,M="g";const $=i=>document.getElementById(i);
-function draw(){if(!D)return;const q=$("q").value.toUpperCase();
-const r=D.rows.filter(x=>x.s.includes(q)&&x.p>=+$("price").value&&x.t>=+$("turn").value&&(M=="g"?x.c>0:M=="l"?x.c<0:M=="x"?x.x>=2:true))
-.sort((a,b)=>M=="g"?b.c-a.c:M=="l"?a.c-b.c:M=="x"?b.x-a.x:b.t-a.t).slice(0,200);
-$("list").innerHTML=r.map(x=>`<li><div><a href="https://www.screener.in/company/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener">${x.s}</a><small>Delivery ${x.d==null?"–":x.d+"%"} · Volume ${x.x==null?"–":x.x+"x"}</small><div class="m"><i style="width:${x.d||0}%"></i></div></div><div class="r">₹${x.p.toFixed(2)}<div class="${x.c<0?"dn":"up"}">${x.c>0?"▲ +":x.c<0?"▼ ":""}${x.c.toFixed(2)}%</div></div></li>`).join("")||"<li>Koi stock nahi mila. Filter kam karke dekhein.</li>"}
-document.querySelectorAll("input").forEach(e=>e.oninput=draw);
-document.querySelectorAll("button").forEach(b=>b.onclick=()=>{M=b.dataset.m;document.querySelectorAll("button").forEach(o=>o.setAttribute("aria-pressed",o==b));draw()});
-fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;
+const $=i=>document.getElementById(i),F=[["p","Price (₹)"],["c","Change (%)"],["x","Volume × (vs 20-day avg)"],["d","Delivery (%)"],["t","Turnover (₹ Cr)"]];
+let D,S={k:"c",dir:-1},LIM=100;
+$("g").innerHTML=F.map(([k,l])=>`<div><label>${l}</label><input id="${k}-min" type="number" step="any" placeholder="Min" aria-label="${l} min"><input id="${k}-max" type="number" step="any" placeholder="Max" aria-label="${l} max"></div>`).join("");
+const P={Gainers:{c:[0.01,""],t:[1,""]},Losers:{c:["",-0.01],t:[1,""],sort:["c",1]},"Volume spike":{x:[2,""],t:[1,""],sort:["x",-1]},"Low volume":{x:["",0.5],t:[1,""],sort:["x",1]},Breakout:{c:[3,""],x:[2,""],d:[30,""],t:[1,""]},"High delivery":{d:[60,""],t:[1,""],sort:["d",-1]}};
+function reset(){F.forEach(([k])=>{$(k+"-min").value="";$(k+"-max").value=""});$("t-min").value=1;$("q").value=""}
+$("pre").innerHTML=Object.keys(P).map(n=>`<button>${n}</button>`).join("")+`<button>Reset</button>`;
+$("pre").onclick=e=>{const n=e.target.textContent;if(e.target.tagName!="BUTTON")return;reset();const p=P[n];if(p){for(const k in p)if(k!="sort"){$(k+"-min").value=p[k][0];$(k+"-max").value=p[k][1]}
+S=p.sort?{k:p.sort[0],dir:p.sort[1]}:{k:"c",dir:-1}}else S={k:"c",dir:-1};LIM=100;draw()};
+$("h").onclick=e=>{const k=e.target.dataset.k;if(!k)return;S=S.k==k?{k,dir:-S.dir}:{k,dir:-1};draw()};
+const val=(x,k)=>k=="t"?x.t/100:x[k],esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function draw(){if(!D)return;let act=0;const lim=F.map(([k])=>{const a=$(k+"-min").value,b=$(k+"-max").value;if(a!==""||b!=="")act++;return[k,a===""?null:+a,b===""?null:+b]});
+$("fc").textContent=act;const q=$("q").value.toUpperCase().trim();
+const r=D.rows.filter(x=>x.s.includes(q)&&lim.every(([k,a,b])=>{if(a==null&&b==null)return true;const v=val(x,k);return v!=null&&(a==null||v>=a)&&(b==null||v<=b)}))
+.sort((a,b)=>{const u=val(a,S.k),v=val(b,S.k);return u==null?1:v==null?-1:(u-v)*S.dir});
+document.querySelectorAll("#h span[data-k]").forEach(s=>{const on=s.dataset.k==S.k;s.className=on?"on":"";s.textContent=s.textContent.replace(/ [▲▼]/,"")+(on?(S.dir>0?" ▲":" ▼"):"")});
+$("n").textContent=`${r.length} stocks mile`;
+$("rows").innerHTML=r.slice(0,LIM).map(x=>`<div class="r"><div><a href="https://www.screener.in/company/${encodeURIComponent(x.s)}/" target="_blank" rel="noopener">${esc(x.s)}</a><small>Del ${x.d==null?"–":x.d+"%"} · ₹${(x.t/100).toFixed(1)} Cr</small></div><div>${x.p.toFixed(2)}</div><div class="${x.c<0?"dn":"up"}">${x.c>0?"+":""}${x.c.toFixed(2)}%</div><div class="${x.x>=2?"hot":""}">${x.x==null?"–":x.x.toFixed(1)+"x"}</div></div>`).join("")
+||'<div class="e">Koi stock nahi mila. Filter halka karke dekhein.</div>';
+if(r.length>LIM)$("rows").insertAdjacentHTML("beforeend",`<button class="more" id="mo">Aur ${Math.min(100,r.length-LIM)} dikhayein</button>`),$("mo").onclick=()=>{LIM+=100;draw()}}
+document.querySelectorAll("input").forEach(e=>e.oninput=()=>{LIM=100;draw()});
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(j=>{D=j;reset();
 const u=j.rows.filter(x=>x.c>0).length,d=j.rows.filter(x=>x.c<0).length;
-$("date").textContent=new Date(j.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" ka closing data";
-$("au").style.width=u/(u+d)*100+"%";$("ad").style.width=d/(u+d)*100+"%";
-$("nu").textContent=u+" stocks chadhe";$("nd").textContent=d+" gire";draw()}).catch(()=>$("date").textContent="Data load nahi hua. Page refresh karein.");
+$("date").textContent=new Date(j.date+"T00:00").toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"})+" closing data";
+$("au").style.width=u/(u+d)*100+"%";$("ad").style.width=d/(u+d)*100+"%";$("nu").textContent=u+" up";$("nd").textContent=d+" down";draw()}).catch(()=>$("date").textContent="Data load nahi hua. Page refresh karein.");
 </script></body></html>
