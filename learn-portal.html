@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SOLID ADVICE · Assessment Portal</title><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--tx:#1c1c1a;--mu:#6b6a64;--ac:#1a5c4a;--acx:#fff;--bd:#dedbd2;--ok:#1b7a43;--okb:#e1f3e8;--no:#b3261e;--nob:#fbe4e2;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151614;--card:#1f211e;--tx:#ecebe5;--mu:#9c9a91;--ac:#4cc09a;--acx:#0d1b16;--bd:#34362f;--ok:#6fd49a;--okb:#16301f;--no:#ff8a80;--nob:#3a1b19}}
+:root[data-theme="dark"]{--bg:#151614;--card:#1f211e;--tx:#ecebe5;--mu:#9c9a91;--ac:#4cc09a;--acx:#0d1b16;--bd:#34362f;--ok:#6fd49a;--okb:#16301f;--no:#ff8a80;--nob:#3a1b19}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:680px;margin:0 auto;padding:18px 16px 40px}
+h1{font:700 24px/1.2 Georgia,serif;margin:6px 0 4px}h2{font:700 19px/1.3 Georgia,serif;margin:0 0 10px}
+.mu{color:var(--mu);font-size:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin:12px 0}
+button{font:inherit;cursor:pointer;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:11px 16px}
+button.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:600}
+button:disabled{opacity:.4}
+input[type=text],textarea{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx)}
+textarea{min-height:130px;resize:vertical}
+.sec{display:block;width:100%;text-align:left;margin:10px 0;padding:14px}
+.sec b{display:block;font-size:17px}
+.opt{display:flex;gap:10px;width:100%;text-align:left;margin:8px 0;align-items:flex-start}
+.opt i{font-style:normal;font-weight:700;min-width:22px;color:var(--ac)}
+.opt.sel{border-color:var(--ac);outline:2px solid var(--ac)}
+.opt.ok{background:var(--okb);border-color:var(--ok)}.opt.no{background:var(--nob);border-color:var(--no)}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden;margin:8px 0 14px}.bar div{height:100%;background:var(--ac);transition:width .2s}
+.row{display:flex;gap:10px;justify-content:space-between;margin-top:14px}
+.big{font:700 44px/1 Georgia,serif;color:var(--ac)}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:20px;border:1px solid var(--bd);color:var(--mu)}
+.model{background:var(--okb);border-radius:10px;padding:10px 12px;margin-top:8px;font-size:14px}
+.dots{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0}.dots span{width:26px;height:26px;border-radius:6px;font-size:12px;display:grid;place-items:center;border:1px solid var(--bd);cursor:pointer}
+.dots .d{background:var(--ac);color:var(--acx);border-color:var(--ac)}.dots .c{outline:2px solid var(--tx)}
+.hero{background:var(--ac);color:var(--acx);border-radius:16px;padding:20px;margin:6px 0 4px}.hero h1{margin:4px 0}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.chip{font-variant-numeric:tabular-nums;padding:6px 12px;border-radius:20px;background:var(--card);border:1px solid var(--bd)}.chip.low{color:var(--no);border-color:var(--no)}
+.sum{display:flex;gap:18px;align-items:center}.ring{--p:0;width:96px;height:96px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;flex:none}.ring span{width:74px;height:74px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:700;font-size:20px}
+.hr,.tr{display:flex;justify-content:space-between;gap:10px;padding:6px 0;font-size:14px}.hr{border-bottom:1px solid var(--bd)}
+.dots .f{border-color:#d98a00;box-shadow:inset 0 -3px #d98a00}
+@media print{.row,.top,button{display:none!important}.card{break-inside:avoid}}
+.tb{width:100%;border-collapse:collapse;font-size:13px}.tb td,.tb th{padding:6px;border-bottom:1px solid var(--bd);text-align:left;white-space:nowrap}.cert svg{width:100%;height:auto;border-radius:8px;display:block}
+button{transition:transform .15s,filter .15s,background .15s;min-height:46px}button:hover:not(:disabled){filter:brightness(.96);transform:translateY(-1px)}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.card{box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 22px rgba(0,0,0,.05);border-radius:16px}
+.hero{background:linear-gradient(135deg,#0f3d31,#1a5c4a 60%,#2a7a62);color:#fff;padding:24px 20px;box-shadow:0 10px 28px rgba(15,61,49,.25)}.hero h1{font-size:27px}
+.chips span{display:inline-block;background:rgba(255,255,255,.16);border-radius:20px;padding:4px 11px;font-size:12px;margin:12px 6px 0 0}
+.brand{max-width:680px;margin:0 auto;padding:14px 16px 0;display:flex;align-items:center;gap:10px}.logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#1a5c4a,#2a7a62);color:#fff;display:grid;place-items:center;font:800 13px system-ui}.brand b{letter-spacing:.14em;font-size:14px}.brand .mu{margin-left:auto;font-size:12px}
+.eyebrow{font:700 12px/1 system-ui;letter-spacing:.12em;text-transform:uppercase;color:var(--mu);margin:22px 2px 8px}
+.sec{position:relative;padding:16px 38px 16px 74px;border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 6px 16px rgba(0,0,0,.04)}.sec::after{content:"›";position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:26px;color:var(--mu)}
+.sec .ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:14px;background:var(--bg);border:1px solid var(--bd);display:grid;place-items:center;font-size:22px}
+.sec .tag{font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.opt{border-radius:14px;padding:13px 14px}.opt i{width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;flex:none;min-width:28px;font-size:13px}.opt.sel i{background:var(--ac);color:var(--acx)}.opt.ok i{background:var(--ok);color:var(--okb)}.opt.no i{background:var(--no);color:var(--nob)}
+.bar{height:8px}.bar div{background:linear-gradient(90deg,var(--ac),#2a7a62)}
+.ring{width:120px;height:120px}.ring span{width:94px;height:94px;font-size:26px}.cert{border:2px solid #c9a227}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.5);display:grid;place-items:center;z-index:50;padding:20px}.md{background:var(--card);color:var(--tx);border-radius:18px;padding:20px;max-width:380px;width:100%;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.err{color:var(--no);font-size:13px;margin-top:4px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.facts div{background:var(--bg);border-radius:12px;padding:12px;text-align:center;font-size:13px;color:var(--mu)}.facts b{display:block;font-size:22px;color:var(--tx)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body><header class="brand"><span class="logo">SA</span><b>SOLID ADVICE</b><span class="mu">Assessment Portal</span></header><main id="app"></main>
+<script>
+const MC=(s)=>s.trim().split("\n").map(l=>{const p=l.split("|");return{q:p[0],o:p.slice(1,5),a:+p[5]}});
+const KN=MC(`What does SIP stand for?|Systematic Investment Plan|Secure Income Plan|Savings Investment Program|Standard Income Portfolio|0
+Which mutual fund generally carries the highest risk?|Debt Fund|Liquid Fund|Equity Fund|Overnight Fund|2
+NAV in mutual funds means:|Net Asset Value|New Asset Value|National Asset Volume|Net Annual Value|0
+Which fund invests primarily in government and corporate debt?|Equity Fund|Debt Fund|Index Fund|Hybrid Fund|1
+SIP is best suited for:|One-time investment only|Regular periodic investment|Intraday trading|Futures trading|1
+Which is less risky?|Small Cap Fund|Mid Cap Fund|Debt Fund|Sectoral Fund|2
+ELSS funds provide:|Insurance|Tax saving benefit|Fixed return|Pension|1
+Who regulates mutual funds in India?|RBI|SEBI|IRDAI|AMFI|1
+Which fund tracks an index like Nifty 50?|Balanced Fund|Index Fund|Debt Fund|Liquid Fund|1
+Exit load means:|Entry charge|Penalty on early redemption|Tax deduction|Brokerage fee|1
+FD stands for:|Fixed Deposit|Future Deposit|Fund Deposit|Financial Deposit|0
+RD stands for:|Recurring Deposit|Regular Debt|Risk Deposit|Return Deposit|0
+Which offers regular monthly investment?|FD|RD|Bonds|Insurance|1
+Which generally gives fixed returns?|SIP|Equity|FD|Stocks|2
+FD interest is usually:|Fixed|Variable daily|Market linked|No interest|0
+Which is more flexible for monthly saving?|RD|Lump sum|Bonds|Insurance|0
+Premature withdrawal from FD may lead to:|Bonus|Penalty|Tax refund|No effect|1
+FD is suitable for:|High risk investors|Conservative investors|Day traders|F&O traders|1
+RD is ideal for:|One-time investing|Monthly savings habit|Intraday trading|Crypto|1
+Bank deposits are generally insured by:|SEBI|DICGC|NSE|AMFI|1
+Life insurance mainly provides:|Wealth creation only|Risk cover|Trading profit|Stock returns|1
+Term insurance provides:|Maturity return|Pure life cover|SIP returns|FD return|1
+Health insurance covers:|Market loss|Medical expenses|Trading loss|Bond risk|1
+ULIP combines:|FD + RD|Insurance + investment|Bonds + SIP|Stocks + options|1
+Insurance regulator in India is:|RBI|SEBI|IRDAI|AMFI|2
+Premium means:|Bonus|Amount paid for policy|Claim amount|Return|1
+Nominee is:|Broker|Beneficiary|Investor|Auditor|1
+Claim settlement ratio indicates:|Trading accuracy|Insurance claim success rate|NAV return|FD return|1
+Which insurance is compulsory for vehicles?|Life insurance|Third-party insurance|Health insurance|ULIP|1
+Insurance mainly helps in:|Wealth protection|Day trading|Scalping|Option writing|0
+Bonds are:|Ownership instruments|Debt instruments|Insurance products|FD products|1
+Government bonds are generally:|High risk|Low risk|No return|Crypto assets|1
+Coupon rate means:|Tax rate|Interest rate on bond|SIP rate|Insurance rate|1
+Which is safer?|Corporate bond|Government bond|Penny stock|Options|1
+Bond maturity means:|Issue date|Expiry date|Redemption date|Trading day|1
+Higher return generally means:|Lower risk|Higher risk|No risk|Fixed risk|1
+Diversification means:|One stock only|Spreading investments|Single bond|Single FD|1
+Inflation reduces:|Nominal value|Purchasing power|SIP amount|Bond tenure|1
+Which is market-linked?|FD|SIP in equity funds|RD|Insurance premium|1
+Liquidity means:|Profit|Ease of converting to cash|Tax benefit|Insurance cover|1
+Lump sum means:|Monthly investment|One-time large investment|Insurance premium|FD interest|1
+SIP helps in:|Averaging cost|Increasing risk only|One-time payment|Fixed return|0
+Which is better in volatile markets?|SIP|Only lump sum always|Intraday|Futures|0
+Power of compounding works best with:|Long-term investing|Intraday|Scalping|Insurance|0
+Emergency fund should ideally be kept in:|Options|Liquid fund / FD|Crypto|Penny stocks|1
+Inflation-beating investment is usually:|Savings account|Equity mutual fund|RD|Insurance premium|1
+Risk appetite means:|Hunger|Ability to take investment risk|Return|Tax|1
+Wealth creation is best through:|Long-term disciplined investing|Random trading|FD only|Insurance only|0
+Goal-based investing means:|Investing without plan|Investing for specific financial goals|Gambling|Intraday|1
+Best principle in investing is:|Patience and discipline|Greed|Revenge|Overtrading|0`);
+const MT=MC(`₹10,000 in an FD at 8% p.a. simple interest for 1 year. Interest earned?|₹600|₹700|₹800|₹900|2
+Maturity amount for the above FD?|₹10,600|₹10,800|₹11,000|₹11,200|1
+₹2,000 deposited every month in an RD for 12 months. Total deposited?|₹22,000|₹24,000|₹26,000|₹28,000|1
+An RD earns ₹1,200 interest on ₹24,000 deposit. Maturity amount?|₹24,000|₹24,800|₹25,200|₹26,000|2
+FD of ₹50,000 at 7% for 2 years (simple interest). Interest earned?|₹5,000|₹6,000|₹7,000|₹8,000|2
+Invest ₹5,000 per month for 12 months. Total investment?|₹50,000|₹55,000|₹60,000|₹65,000|2
+₹60,000 investment grows to ₹66,000. Profit?|₹4,000|₹5,000|₹6,000|₹7,000|2
+Profit percentage on the above?|8%|10%|12%|15%|1
+5-day moving average of 10, 20, 30, 40, 50?|20|25|30|35|2
+3-day moving average of 15, 18, 21?|16|17|18|19|2
+Prices 100, 110, 120, 130, 140. What is the 5-day average?|110|115|120|125|2
+A stock moves from ₹100 to ₹110. Return?|5%|8%|10%|12%|2
+A stock falls from ₹200 to ₹180. Loss percentage?|5%|8%|10%|12%|2
+Capital ₹1,00,000 and profit ₹5,000. Return?|3%|4%|5%|6%|2
+Entry ₹100, SL ₹95. Risk per share?|₹3|₹4|₹5|₹6|2
+Entry ₹100, Target ₹110. Reward per share?|₹8|₹9|₹10|₹11|2
+Risk-reward ratio of 5:10 equals?|1:1|1:2|2:1|3:1|1
+Bought 10 shares at ₹100 each. Total investment?|₹900|₹1,000|₹1,100|₹1,200|1
+Sold at ₹110 each. Total sale value?|₹1,000|₹1,050|₹1,100|₹1,150|2
+Net profit?|₹50|₹80|₹100|₹120|2`);
+const RK=[
+["First Stop Loss Reaction","First trade hit stop loss. Within 5 minutes a strong opposite signal appears. What will you do and why?","Evaluate the signal on its own merits against the plan, not as a reaction to the loss. Take it only if it meets all entry rules with proper SL and size; otherwise skip."],
+["Two Consecutive Losses","Two losses in a row. A third strong setup appears. Take it immediately or wait?","Pause and check whether the losses were process errors or normal variance. Take it only if it is a valid A+ setup, at normal or reduced size. Never skip rules or increase size."],
+["Revenge Trading","After losing ₹5,000 you are tempted to double your lot size to recover quickly. Right approach?","No. Doubling size raises risk when emotions are highest and can turn a small loss into a large one. Stick to fixed risk per trade and recover gradually."],
+["Fear After Loss","After a stop loss, a perfect setup appears but you feel afraid to enter. How do you handle it?","Follow the checklist: if the setup is valid, enter with reduced size if needed. A stop loss is a planned cost of business; fear should not override the system."],
+["Overconfidence After Profit","Profit in the first two trades and you feel highly confident. Increase lot size?","No. Size is set by risk rules, not mood. Wins can breed carelessness; keep the same size and process."],
+["Missing a Big Move","You missed a setup and the market has already moved significantly. Chase or wait?","Wait for the next valid setup. Chasing gives poor entries, wide stops and bad risk-reward. Another opportunity will come."],
+["Greed Near Target","Trade is close to the target but momentum looks strong. Book profit or hold?","Follow the plan: book part at target and trail the stop on the rest. Avoid turning a planned win into a loss by greed."],
+["Stop Loss Discipline","Price is approaching your stop loss. Move it farther away?","No. The stop is set on a technical level before entry. Widening it breaks risk control. Accept the loss and move on."],
+["Sudden News Impact","A major news event occurs while your trade is active. What action?","Protect capital: tighten the stop or exit, or reduce size, as volatility and gaps raise risk. Do not hope or add to the position."],
+["Confidence After Wins","Three successful trades in a row. How do you control overconfidence?","Keep size and rules unchanged, review the trade journal, treat each trade as independent, and consider stopping at the daily plan."],
+["FOMO Entry","Market has broken out and you missed the ideal entry. Enter now or wait?","Wait for a retest or pullback, or the next setup. Entering late means a worse risk-reward ratio, driven by FOMO."],
+["Crowd Influence","Your system gives a buy signal, but most traders around you are selling. Whom do you follow?","Follow your tested system, provided the signal is valid. Crowd opinion is noise; the plan is based on data and discipline."],
+["Daily Target Pressure","Daily target ₹10,000, currently ₹6,000 in loss. Trade aggressively to recover?","No. Targets must not force trades. Aggressive trading to recover raises risk. Stay within the daily loss limit, or stop for the day."],
+["Emotional Stress","You are mentally disturbed for personal reasons but the market offers a good setup. Trade today?","Better not to. Poor emotional state impairs judgement. Capital preservation matters more than one setup; another will come."],
+["Conflicting Signals","The chart is bullish but the option chain looks bearish. How do you decide?","Look for confirmation (volume, OI change, higher timeframe). If signals still conflict, stay out or trade very small. Clarity before action."],
+["Protecting Profit","You are ₹8,000 in profit and the market becomes highly volatile. Partially book?","Yes. Booking part secures gains and reduces risk, while a trailing stop keeps the remaining position working."],
+["End-of-Day Impulse Trade","Only 10 minutes before close and a strong move appears. Take the trade?","Generally no. Little time, poor liquidity and rushed decisions mean an impulsive trade outside the plan. Stay disciplined."],
+["Fear of Small Loss","Trade is slightly negative but your stop loss is still far away. Exit early out of fear?","No. Exit only if the setup is invalidated or the stop is hit. Early emotional exits destroy the risk-reward edge."],
+["Drawdown Management","Capital has fallen 30% in the last few sessions. What is the next step?","Stop trading and review. Find the cause (rules broken or system failure), cut position size, and return gradually, possibly on paper first."],
+["No-Trade Discipline","The market gives unclear, inconsistent signals all day. Is not trading a good decision?","Yes. Not trading is a position. Capital preserved is capital available for clear setups. Patience is a skill."]];
+const SEC={
+ kn:{t:"Investment Knowledge Test",d:"50 MCQs · mutual funds, FD/RD, insurance, bonds, SIP",q:KN},
+ mt:{t:"Basic Financial Mathematics",d:"20 MCQs · interest, returns, moving average, risk-reward",q:MT},
+ rk:{t:"Risk Management & Psychology",d:"20 written scenarios · compare with model answers",q:RK,w:1}};
+const app=document.getElementById("app");
+let name="",k=null,i=0,A=[],done=false;
+const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+function home(){k=null;app.innerHTML=`<h1>Assessment Portal</h1>
+<div class="card"><label class="mu">Participant name</label><input type="text" id="nm" value="${esc(name)}" placeholder="Enter your name"></div>
+${Object.entries(SEC).map(([id,s])=>`<button class="sec" onclick="start('${id}')"><b>${s.t}</b><span class="mu">${s.d}</span></button>`).join("")}
+<p class="mu">Sections 2 (mock trading) and 4 (case studies) are live or presentation rounds and are not part of this portal.</p>`}
+function start(id){name=document.getElementById("nm").value.trim();k=id;i=0;done=false;A=Array(SEC[id].q.length).fill(SEC[id].w?"":-1);draw()}
+function draw(){const s=SEC[k],n=s.q.length,q=s.q[i];if(done)return result();
+const ans=A.filter(a=>a!==""&&a!==-1).length;
+let body;
+if(s.w)body=`<span class="tag">${esc(q[0])}</span><h2 style="margin-top:8px">${esc(q[1])}</h2><textarea id="ta" placeholder="Answer in 2–4 lines" oninput="A[i]=this.value">${esc(A[i])}</textarea>`;
+else body=`<h2>${esc(q.q)}</h2>`+q.o.map((o,j)=>`<button class="opt ${A[i]===j?"sel":""}" onclick="A[i]=${j};draw()"><i>${"ABCD"[j]}</i><span>${esc(o)}</span></button>`).join("");
+app.innerHTML=`<div class="row" style="margin:0"><button onclick="if(confirm('Leave this quiz?'))home()">← Exit</button><span class="mu">Q${i+1} of ${n} · ${ans} answered</span></div>
+<div class="bar"><div style="width:${(i+1)/n*100}%"></div></div><div class="card">${body}</div>
+<div class="dots">${A.map((a,j)=>`<span class="${a!==""&&a!==-1?"d":""} ${j===i?"c":""}" onclick="i=${j};draw()">${j+1}</span>`).join("")}</div>
+<div class="row"><button ${i?"":"disabled"} onclick="i--;draw()">Previous</button>
+${i<n-1?`<button class="p" onclick="i++;draw()">Next</button>`:`<button class="p" onclick="finish()">Submit</button>`}</div>`}
+function finish(){const left=A.filter(a=>a===""||a===-1).length;if(left&&!confirm(left+" unanswered. Submit anyway?"))return;done=true;draw()}
+function result(){const s=SEC[k],n=s.q.length;let h=`<h1>${s.t}</h1><div class="mu">${esc(name)||"Participant"}</div>`;
+if(s.w){h+=`<div class="card"><p>Compare your answers with the model points below and self-score out of 20 (1 mark each).</p></div>`+s.q.map((q,j)=>`<div class="card"><span class="tag">Q${j+1} · ${esc(q[0])}</span><p>${esc(q[1])}</p><p><b>Your answer:</b> ${esc(A[j])||"<i class='mu'>Not answered</i>"}</p><div class="model"><b>Model points:</b> ${esc(q[2])}</div></div>`).join("")}
+else{const sc=A.filter((a,j)=>a===s.q[j].a).length,pc=Math.round(sc/n*100);
+h+=`<div class="card"><div class="big">${sc}/${n}</div><div class="mu">${pc}% · ${A.filter(a=>a===-1).length} skipped</div></div>`+
+s.q.map((q,j)=>{const ok=A[j]===q.a;return`<div class="card"><span class="tag">Q${j+1} · ${ok?"Correct":A[j]===-1?"Skipped":"Wrong"}</span><p style="margin:8px 0">${esc(q.q)}</p>`+q.o.map((o,m)=>`<div class="opt ${m===q.a?"ok":m===A[j]?"no":""}" style="padding:8px 12px;border:1px solid var(--bd);border-radius:10px"><i>${"ABCD"[m]}</i><span>${esc(o)}</span></div>`).join("")+`</div>`}).join("")}
+app.innerHTML=h+`<div class="row"><button onclick="start(k)">Retry</button><button class="p" onclick="home()">All sections</button></div>`;scrollTo(0,0)}
+home();
+</script>
+<script>
+const TP={kn:["Mutual Funds","FD / RD","Insurance","Bonds & Basics","SIP & General"],mt:["Simple Interest","SIP & Returns","Moving Average","Percentage","Risk / Reward","Trading Math"]};
+const MIN={kn:30,mt:20,rk:30},MAPM=[0,0,0,0,0,1,1,1,2,2,2,3,3,3,4,4,4,5,5,5];
+let info={cl:"",ct:""},cid="",res=null,sub="",RR=[],Q=[],fl=[],tm=0,left=0,T0=0,used=0,rf="all",sh=true;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+const H=()=>{try{return JSON.parse(localStorage.getItem("toy")||"[]")}catch(e){return[]}};
+const save=e=>{try{const h=H();h.unshift(e);localStorage.setItem("toy",JSON.stringify(h.slice(0,20)))}catch(x){}};
+const shuf=a=>{a=a.slice();for(let j=a.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[a[j],a[r]]=[a[r],a[j]]}return a};
+function prep(id){const s=SEC[id];if(s.w)return s.q;const b=s.q.map((q,x)=>({q:q.q,o:q.o,a:q.a,t:id=="kn"?Math.floor(x/10):MAPM[x]}));return(sh?shuf(b):b).map(q=>{if(!sh)return q;const od=shuf([0,1,2,3]);return{q:q.q,t:q.t,o:od.map(j=>q.o[j]),a:od.indexOf(q.a)}})}
+function home(){clearInterval(tm);k=null;const h=H();const best=id=>{const b=h.filter(e=>e.id==id).map(e=>e.p);return b.length?Math.max(...b):null};
+app.innerHTML=`<div class="hero"><div style="font:800 15px/1 system-ui;letter-spacing:.18em;margin:10px 0 2px">SOLID ADVICE</div><h1>Investment &amp; Trading Assessment</h1><div style="opacity:.9">Knowledge, maths and risk psychology</div><div class="chips"><span>6 sections</span><span>110+ questions</span><span>Instant certificate</span></div><div style="opacity:.8;font-size:12px;margin-top:10px">Powered by S10008M</div></div>
+<div class="eyebrow">Step 1 · Your details</div><div class="card"><label class="mu">Participant name</label><input type="text" id="nm" value="${esc(name)}" placeholder="Full name (printed on certificate)"><input type="text" id="cl" value="${esc(info.cl)}" placeholder="Class / Organisation" style="margin-top:8px"><input type="text" id="ct" value="${esc(info.ct)}" placeholder="Phone or email" style="margin-top:8px"><div class="mu" style="font-size:12px;margin-top:6px">Your details and score are recorded for the organiser.</div><label class="mu" style="display:flex;gap:8px;margin-top:12px;align-items:center"><input type="checkbox" id="sh" ${sh?"checked":""}> Shuffle questions and options</label></div>
+<div class="eyebrow">Step 2 · Choose a section · ${DN().filter(x=>SEC[x]&&SEC[x].q).length}/5 completed</div>${ORD.map(id=>[id,SEC[id]]).map(([id,s])=>{const b=best(id);return`<button class="sec" onclick="start('${id}')"><span class="ic">${ICON[id]}</span><span class="tag">${s.n?"Section "+s.n:"Final round"}${DN().includes(id)?" · ✓ Done":""}</span><b>${s.t}</b><span class="mu">${s.d}${MIN[id]?" · "+MIN[id]+" min":""}</span>${b!==null?`<span class="tag" style="margin-top:6px">Best ${b}%</span>`:""}</button>`}).join("")}
+${h.length?`<h2 style="margin-top:22px">Recent attempts</h2><div class="card">${h.slice(0,5).map(e=>`<div class="hr"><span>${esc(e.nm)||"Participant"} · ${SEC[e.id].t}</span><b>${e.sc}/${e.t} (${e.p}%)</b></div>`).join("")}</div>`:""}
+<p class="mu">Sections 2 (mock trading) and 4 (case studies) are live rounds and not part of this portal.</p><p class="mu" style="text-align:center;margin-top:24px"><b style="letter-spacing:.15em">SOLID ADVICE</b><br>Powered by S10008M</p>`;addAdm()}
+function start(id){if(SEC[id].info){infoPage(id);return}name=document.getElementById("nm").value.trim();if(!name){fieldErr("nm","Enter your name. It is printed on your certificate.");return}info={cl:document.getElementById("cl").value.trim(),ct:document.getElementById("ct").value.trim()};if(info.ct&&!/^(\+?\d[\d\s-]{8,13}|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(info.ct)){fieldErr("ct","Enter a valid phone number or email.");return}sh=document.getElementById("sh").checked;PRE=id;brief(id)}
+function go(){const id=PRE;k=id;i=0;done=false;rf="all";Q=prep(id);A=Array(Q.length).fill(SEC[id].w?"":-1);fl=Array(Q.length).fill(false);left=MIN[id]*60;T0=Date.now();clearInterval(tm);tm=setInterval(tick,1000);draw()}
+function tick(){left--;const e=document.getElementById("tm");if(e){e.textContent="⏱ "+fmt(Math.max(left,0));e.classList.toggle("low",left<60)}if(left<=0)finish(true)}
+function quit(){if(confirm("Leave this quiz? Progress will be lost.")){clearInterval(tm);home()}}
+function finish(auto){const un=A.filter(a=>a===""||a===-1).length;if(!auto&&un&&!confirm(un+" unanswered. Submit anyway?"))return;clearInterval(tm);used=MIN[k]*60-Math.max(left,0);done=true;cid="SA-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();res=null;if(!SEC[k].w){const sc=A.filter((a,j)=>a===Q[j].a).length,p=Math.round(sc/Q.length*100);res={sc,p};save({id:k,nm:name,sc,t:Q.length,p,d:Date.now()});submit(sc)}else submit(null);draw()}
+function draw(){if(done)return result();const s=SEC[k],n=Q.length,q=Q[i],ans=A.filter(a=>a!==""&&a!==-1).length;let b;
+if(s.w)b=`<span class="tag">${esc(q[0])}</span>${q[3]?`<div class="model" style="background:var(--bg);border:1px solid var(--bd);margin:8px 0">${esc(q[3])}</div>`:""}<h2 style="margin-top:8px">${esc(q[1])}</h2><textarea placeholder="Answer in 2–4 lines" oninput="A[i]=this.value">${esc(A[i])}</textarea>`;
+else b=`<span class="tag">${TP[k][q.t]}</span><h2 style="margin-top:8px">${esc(q.q)}</h2>`+q.o.map((o,j)=>`<button class="opt ${A[i]===j?"sel":""}" onclick="A[i]=${j};draw()"><i>${"ABCD"[j]}</i><span>${esc(o)}</span></button>`).join("");
+app.innerHTML=`<div class="top"><button onclick="quit()">← Exit</button><b class="chip ${left<60?"low":""}" id="tm">⏱ ${fmt(Math.max(left,0))}</b><span class="mu">${ans}/${n} done</span></div>
+<div class="bar"><div style="width:${(i+1)/n*100}%"></div></div><div class="card"><div class="mu" style="margin-bottom:6px">Question ${i+1} of ${n}</div>${b}<button style="margin-top:12px" onclick="fl[i]=!fl[i];draw()">${fl[i]?"⚑ Flagged":"⚐ Flag for review"}</button></div>
+<div class="dots">${A.map((a,j)=>`<span class="${a!==""&&a!==-1?"d":""} ${fl[j]?"f":""} ${j===i?"c":""}" onclick="i=${j};draw()">${j+1}</span>`).join("")}</div>
+<div class="row"><button ${i?"":"disabled"} onclick="i--;draw()">Previous</button>${i<n-1?`<button class="p" onclick="i++;draw()">Next</button>`:`<button class="p" onclick="finish()">Submit</button>`}</div>`}
+function result(){const s=SEC[k],n=Q.length;let h=`<div class="hero"><div style="opacity:.85">${esc(name)||"Participant"} · ${new Date().toLocaleDateString()}</div><h1>${s.t}</h1><div style="opacity:.8;font-size:12px;margin-top:6px"><b style="letter-spacing:.15em">SOLID ADVICE</b> · Powered by S10008M</div></div>`;
+if(s.w)h+=`<div class="card"><p>Compare your answers with the model points and self-score ${s.mk?"out of "+s.mk:"against the points"}.</p></div>`+Q.map((q,j)=>`<div class="card"><span class="tag">Q${j+1} · ${esc(q[0])}</span><p>${esc(q[1])}</p><p><b>Your answer:</b> ${esc(A[j])||"<i class='mu'>Not answered</i>"}</p><div class="model"><b>Model points:</b> ${esc(q[2])}</div></div>`).join("");
+else{const ok=A.map((a,j)=>a===Q[j].a),sc=ok.filter(Boolean).length,p=Math.round(sc/n*100),g=p>=90?"Outstanding":p>=75?"Excellent":p>=60?"Proficient":p>=40?"Developing":"Needs practice";
+const tp=TP[k].map((t,x)=>{const ix=Q.map((q,j)=>j).filter(j=>Q[j].t==x);return{t,c:ix.filter(j=>ok[j]).length,n:ix.length}}),w=tp.slice().sort((a,b)=>a.c/a.n-b.c/b.n)[0];
+h+=`<div class="card sum"><div class="ring" style="--p:${p}"><span>${p}%</span></div><div><div class="big">${sc}/${n}</div><b>${g}</b><div class="mu">Time ${fmt(used)} · ${A.filter(a=>a===-1).length} skipped · ${ok.filter((x,j)=>!x&&A[j]!==-1).length} wrong</div></div></div>
+<div class="card"><h2>Topic performance</h2>${tp.map(x=>`<div class="tr"><span>${x.t}</span><span>${x.c}/${x.n}</span></div><div class="bar" style="margin:2px 0 8px"><div style="width:${x.c/x.n*100}%;${x.c/x.n<.5?"background:var(--no)":""}"></div></div>`).join("")}<p class="mu" style="margin:0">Focus next on: <b>${w.t}</b></p></div>
+<div class="row" style="justify-content:flex-start;flex-wrap:wrap">${[["all","All"],["wrong","Incorrect"],["flag","Flagged"]].map(([f,l])=>`<button class="${rf==f?"p":""}" onclick="rf='${f}';result()">${l}</button>`).join("")}</div>`+
+Q.map((q,j)=>({q,j})).filter(({j})=>rf=="all"||(rf=="wrong"&&!ok[j])||(rf=="flag"&&fl[j])).map(({q,j})=>`<div class="card"><span class="tag">Q${j+1} · ${TP[k][q.t]} · ${ok[j]?"Correct":A[j]===-1?"Skipped":"Wrong"}</span><p style="margin:8px 0">${esc(q.q)}</p>`+q.o.map((o,m)=>`<div class="opt ${m===q.a?"ok":m===A[j]?"no":""}" style="padding:8px 12px;border:1px solid var(--bd);border-radius:10px"><i>${"ABCD"[m]}</i><span>${esc(o)}</span></div>`).join("")+`</div>`).join("")}
+app.innerHTML=h.replace("S10008M</div></div>",m=>m+certCard())+`<div class="row"><button onclick="start(k)">Retry</button><button onclick="window.print()">Print</button><button class="p" onclick="home()">All sections</button></div>`;scrollTo(0,0)}
+const gr=p=>p>=90?"Outstanding":p>=75?"Excellent":p>=60?"Proficient":p>=40?"Developing":"Needs practice";
+const stTxt=()=>sub=="saved"?"✓ Your result has been recorded.":sub=="saving"?"Saving your result…":"Your result could not be saved online.";
+async function submit(sc){sub="saving";const d={name,cl:info.cl,ct:info.ct,sec:k,secT:SEC[k].t,sc:sc,n:Q.length,p:sc===null?null:Math.round(sc/Q.length*100),secs:used,ts:Date.now(),cid};if(SEC[k].w)d.ans=A.slice();
+try{const db=await claude.use("db");if(!db)throw 0;await db.collection("results").doc(cid).set(d);sub="saved"}catch(e){sub="offline"}const e=document.getElementById("st");if(e)e.textContent=stTxt()}
+function certSVG(){const s=SEC[k],nm=esc(name),fs=name.length>26?26:name.length>18?34:42,ach=res&&res.p>=60,dt=new Date().toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"});
+const T=(y,sz,t,x={})=>`<text x="400" y="${y}" text-anchor="middle" font-family="Georgia,serif" font-size="${sz}" fill="${x.f||"#2b2b28"}" ${x.s||""}>${t}</text>`;
+return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 566"><rect width="800" height="566" fill="#fbf8ef"/><rect x="16" y="16" width="768" height="534" fill="none" stroke="#1a5c4a" stroke-width="8"/><rect x="32" y="32" width="736" height="502" fill="none" stroke="#c9a227" stroke-width="2"/>`+
+T(92,18,"SOLID ADVICE",{f:"#1a5c4a",s:'font-weight="700" letter-spacing="7"'})+T(160,40,"Certificate of "+(ach?"Achievement":"Participation"),{s:'font-weight="700"'})+T(206,16,"This certificate is proudly presented to",{f:"#6b6a64"})+
+T(282,fs,nm,{f:"#1a5c4a",s:'font-style="italic" font-weight="700"'})+`<line x1="200" y1="298" x2="600" y2="298" stroke="#c9a227" stroke-width="1.5"/>`+
+T(342,17,"for successfully completing the")+T(374,24,esc(s.t),{s:'font-weight="700"'})+T(406,17,"assessment")+
+(res?T(452,20,`Score: ${res.sc}/${Q.length} (${res.p}%) \u00b7 ${gr(res.p)}`,{f:"#1a5c4a",s:'font-weight="700"'}):"")+
+certExtra(dt)+T(526,13,"Powered by S10008M",{f:"#6b6a64"})+`</svg>`}
+function certCard(){return `<div class="card cert"><h2>Your certificate</h2>${certSVG()}<p class="mu" id="st" style="margin:10px 0 0">${stTxt()}</p><div class="row" style="justify-content:flex-start"><button class="p" onclick="dlCert()">Download certificate</button></div></div>`}
+async function dlCert(){const svg=certSVG(),fn="SOLID-ADVICE-Certificate-"+cid;let dl=null;try{dl=await claude.use("downloads")}catch(e){}if(!dl){window.print();return}
+try{const img=new Image();await new Promise((r,j)=>{img.onload=r;img.onerror=j;img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg)});const c=document.createElement("canvas");c.width=1600;c.height=1132;c.getContext("2d").drawImage(img,0,0,1600,1132);const b=await new Promise(r=>c.toBlob(r,"image/png"));await dl.save({filename:fn+".png",data:b})}catch(e){if(e&&e.code==="declined")return;try{await dl.save({filename:fn+".svg",data:svg})}catch(x){}}}
+async function addAdm(){try{const u=await claude.use("user");if(!u||!u.canEdit())return;const d=document.createElement("div");d.innerHTML='<button class="sec" onclick="admin()"><b>Admin: view submissions</b><span class="mu">Participant data and CSV export</span></button>';app.appendChild(d)}catch(e){}}
+async function admin(){app.innerHTML="<p>Loading…</p>";try{const db=await claude.use("db");RR=(await db.collection("results").get()).docs.map(d=>d.data())}catch(e){app.innerHTML='<p>Could not load results.</p><button onclick="home()">Back</button>';return}
+RR.sort((a,b)=>b.ts-a.ts);app.innerHTML=`<div class="hero"><h1>Submissions</h1><div>${RR.length} total</div></div><div class="row" style="justify-content:flex-start;margin-bottom:10px"><button onclick="home()">← Back</button><button class="p" onclick="csv()">Download CSV</button></div><div style="overflow-x:auto"><table class="tb"><tr><th>Name</th><th>Class</th><th>Contact</th><th>Section</th><th>Score</th><th>%</th><th>Date</th><th>ID</th></tr>${RR.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.cl)}</td><td>${esc(r.ct)}</td><td>${esc(r.secT)}</td><td>${r.sc===null?"written":esc(r.sc+"/"+r.n)}</td><td>${r.p===null?"-":esc(r.p)}</td><td>${new Date(r.ts).toLocaleDateString()}</td><td>${esc(r.cid)}</td></tr>`).join("")}</table></div>`}
+function csv(){const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"';const t=[["Name","Class","Contact","Section","Score","Total","Percent","Seconds","Date","Cert ID"].map(q).join(",")].concat(RR.map(r=>[r.name,r.cl,r.ct,r.secT,r.sc,r.n,r.p,r.secs,new Date(r.ts).toLocaleString(),r.cid].map(q).join(","))).join("\n");claude.use("downloads").then(d=>d&&d.save({filename:"solid-advice-results.csv",data:t}))}
+const C1="Mohan, 35, married, two children aged 5 and 8. Private-company job, ₹50,000/month income, ₹35,000 household expenses, ₹15,000 monthly savings. Goals: children’s higher education in 10 years, international family trip in 2 years, build an emergency fund.",
+C2="Rakesh, 40, government employee, ₹80,000/month income, ₹45,000 family expenses. Wants to retire at 60 with ₹60,000/month in today’s value. Has ₹5 lakh in EPF, ₹2 lakh in savings, no mutual funds.",
+C3="Suresh, 30, unmarried, ₹70,000/month income, ₹30,000 expenses, saves ₹40,000/month. Wants to buy a ₹50 lakh house in 5 years. Has ₹3 lakh savings.",
+C4="Amit, 38, married, child aged 6. Salary ₹1,00,000/month, expenses ₹60,000, savings ₹40,000. Goals: secure family, ₹25 lakh for child education in 12 years, retirement wealth, medical protection.",
+AMAN="Mr. Aman Verma, 36, salaried in a private company in Lucknow. Wife, son 8, daughter 4. Salary ₹90,000/month. Expenses: household ₹45,000, rent ₹12,000, parents’ medical support ₹8,000; savings left ₹25,000. Holdings: savings account ₹3,00,000; FD ₹2,50,000; mutual fund SIP ₹5,000/month; EPF ₹4,00,000. Goals: ₹20 lakh for son in 10 years and ₹15 lakh for daughter in 14 years; ₹60 lakh house within 5 years; retire at 58 with ₹75,000/month in today’s value; no term or health insurance yet; ₹4 lakh foreign trip in 2 years. Challenge: salary increments may stay uncertain for 2 years.";
+const CS=[
+["Case 1 · Mohan","Q1. How should Mohan allocate his ₹15,000 monthly savings among education, travel and emergency fund?","Indicative: ₹6,000 education SIP, ₹5,000 emergency fund, ₹4,000 trip RD. Once the emergency fund is full, redirect that ₹5,000 to education. Term and health cover should be in place first.",C1],
+["Case 1 · Mohan","Q2. Which investment products for the 10-year education goal, and why?","Equity mutual fund SIPs (index or flexi-cap) for growth that beats education inflation; add PPF or Sukanya Samriddhi (if a daughter) for the safe part. Step up the SIP yearly and shift to debt in the last 2–3 years.",C1],
+["Case 1 · Mohan","Q3. How much emergency fund should he maintain?","6 months of expenses = ₹2.1 lakh (3 months minimum). With two dependants and one income, 6 months is safer. Keep it in a liquid fund, savings account or FD.",C1],
+["Case 1 · Mohan","Q4. SIP, FD or a combination for the foreign trip fund? Justify.","2 years is short-term, so avoid equity. Use RD or FD, or a SIP into a liquid or short-duration debt fund. ₹4,000 × 24 months ≈ ₹1 lakh with interest. Capital safety matters more than returns.",C1],
+["Case 2 · Rakesh","Q1. What should be his monthly investment plan for retirement?","At 6% inflation, ₹60,000 today ≈ ₹1.9 lakh/month in 20 years. At ~4% withdrawal that needs about ₹5–6 crore. EPF and savings grow to ~₹30 lakh. The gap needs roughly ₹50,000+ SIP at 12%, above his ₹35,000 surplus, so use a step-up SIP, NPS, a longer horizon or a lower target.",C2],
+["Case 2 · Rakesh","Q2. Which products would you suggest for long-term retirement planning?","Equity index or flexi-cap SIPs for growth, NPS (tax benefit, government employee), PPF and EPF for stability. Shift gradually to debt as retirement nears (glide path).",C2],
+["Case 2 · Rakesh","Q3. How should inflation be considered in his retirement corpus planning?","Inflate the target income at 6–7% for 20 years to get the future monthly need, size the corpus on that, use real (after-inflation) returns and review yearly. Ignoring inflation understates the corpus about 3×.",C2],
+["Case 2 · Rakesh","Q4. Should he depend only on EPF? Why or why not?","No. EPF (~₹23 lakh at 8%) covers a small fraction of the need, is debt-like and lags inflation. Add equity exposure, NPS and PPF to diversify.",C2],
+["Case 3 · Suresh","Q1. How much should he invest monthly to build the down payment corpus?","Down payment ~20% = ₹10 lakh (₹12–13 lakh if prices rise). His ₹3 lakh grows to ~₹4.2 lakh, so the gap is ₹6–9 lakh = roughly ₹8,000–12,000/month. ₹15,000 gives a buffer for stamp duty and fees.",C3],
+["Case 3 · Suresh","Q2. Which investment avenues are suitable for a 5-year house goal?","Mostly low-risk: RD, FD, debt or hybrid funds, arbitrage funds. Limited equity only if flexible, moved to safe assets in the last year.",C3],
+["Case 3 · Suresh","Q3. How much home loan EMI can he safely afford?","Keep total EMI within 30–40% of take-home pay: about ₹21,000–28,000, leaving room for savings and emergencies.",C3],
+["Case 3 · Suresh","Q4. Should he use a lump sum + SIP strategy? Explain.","Yes. Put the ₹3 lakh in a debt or hybrid fund now and add monthly SIPs. The lump sum works for the full 5 years and SIPs average the cost, reducing timing risk.",C3],
+["Case 4 · Amit","Q1. What insurance products should Amit immediately purchase?","Pure term plan of 10–15× annual income (₹1.2–1.8 crore) till 60, plus family health cover of ₹10 lakh or more with a super top-up. Avoid ULIPs and endowment plans.",C4],
+["Case 4 · Amit","Q2. How should he split the ₹40,000 savings among goals?","Indicative: ₹4,000 insurance premiums, ₹8,000 education SIP, ₹20,000 retirement SIP, ₹5,000 emergency fund (till ₹3.6 lakh is built), ₹3,000 buffer.",C4],
+["Case 4 · Amit","Q3. What SIP amount would be suitable for child education?","₹25 lakh in 12 years at 12% needs about ₹8,000/month (about ₹9,000 at 10%). Increase it yearly with income.",C4],
+["Case 4 · Amit","Q4. How should he balance insurance and investment?","Keep them separate: buy pure term and health first, since protection is a cost, not an investment. Invest the rest in mutual funds for goals. Premiums of about 5–10% of income.",C4]];
+const BD=[
+["Prompt 1","Monthly budget allocation","Income ₹90,000; fixed outflows ₹65,000 (household 45k, rent 12k, parents’ medical 8k); ₹25,000 for goals: ₹3,500 insurance, ₹3,000 emergency fund, ₹8,000 education, ₹4,000 retirement, ₹4,500 house, ₹2,000 trip.",AMAN],
+["Prompt 2","Goal-wise investment plan","Son ₹20 lakh in 10y ≈ ₹8,600 SIP at 12%; daughter ₹15 lakh in 14y ≈ ₹3,400. House ₹60 lakh needs ~₹12 lakh down payment in 5y. Retirement ₹75,000 today ≈ ₹2.7 lakh/month at 58 (about ₹8 crore needed): start a SIP and step up. Trip ₹4 lakh from FD plus ₹2,000/month. Not every goal fits ₹25,000, so scale the lowest priorities.",AMAN],
+["Prompt 3","SIP / FD / debt / equity split","Short-term goals (trip, emergency fund): 100% FD, RD or liquid funds. House (5y): 70–80% debt or hybrid. Education and retirement: 70–80% equity SIP. Overall about 50–55% equity and 45–50% debt on new savings; treat EPF as the debt base.",AMAN],
+["Prompt 4","Insurance and emergency fund","Term cover ~₹1.5 crore (about 15× income) ≈ ₹1,500/month; family health ₹10–15 lakh plus a separate cover for parents ≈ ₹2,000/month. Emergency fund 6–9 months of ₹65,000 = ₹3.9–5.9 lakh, higher because of income uncertainty.",AMAN],
+["Prompt 5","Priority ranking of goals","1. Insurance and emergency fund. 2. Children’s education. 3. Retirement. 4. House (delay or reduce). 5. Foreign trip (scale down). Protection and non-negotiable goals first, flexible goals last.",AMAN],
+["Prompt 6","Practical action plan for the next 2 years","Months 1–2: buy term and health cover, set up the emergency fund. Month 3: start goal SIPs, park trip money in FD/RD. Months 4–12: assume no step-ups, no new EMIs, review every 6 months. Year 2: if increments return, raise SIPs ~10% and revisit house timing and trip budget.",AMAN]];
+const ORD=["rk","mk","kn","cs","mt","bd"],ICON={rk:"🧠",mk:"📈",kn:"🎓",cs:"🗂️",mt:"🧮",bd:"🏆"};
+SEC.rk.n=1;SEC.rk.mk=20;SEC.kn.n=3;SEC.mt.n=5;MIN.cs=60;MIN.bd=30;
+SEC.mk={n:2,t:"Mock Trading Round",d:"Paper trading rules and judges’ scoresheet · 50 marks · 1 hour",info:1};
+SEC.cs={n:4,t:"Case Study Financial Planning",d:"4 cases · 16 written questions · 100 marks",w:2,mk:100,q:CS};
+SEC.bd={n:0,t:"Champion’s Boardroom Round",d:"Client case: Mr. Aman Verma · 7-minute presentation prep",w:2,q:BD};
+function ms(e){const m=+e.max;if(+e.value>m)e.value=m;if(+e.value<0)e.value=0;document.getElementById("tot").textContent=[...document.querySelectorAll(".ms")].reduce((a,x)=>a+(+x.value||0),0)}
+function infoPage(){const cr=[["Trade selection & entry quality",15,"Setup quality, timing of entry, market reading, signal confirmation"],["Risk management",15,"Stop-loss placement, capital allocation, lot sizing, risk-reward ratio"],["Trade execution & exit",10,"Target discipline, timely exit, no emotional exits or chasing"],["Trading psychology & discipline",10,"Patience, no revenge trade, confidence control, calm after loss or profit"]];
+app.innerHTML=`<div class="hero"><div style="font:800 15px/1 system-ui;letter-spacing:.18em;margin:6px 0 2px">SOLID ADVICE</div><h1>Mock Trading Round</h1><div style="opacity:.9">Section 2 · Paper trading on an app · 50 marks · 1 hour</div></div>
+<div class="card"><h2>Format and rules</h2><ul style="padding-left:20px;margin:0"><li>Virtual capital of ₹1,00,000, used only within the session.</li><li>60 minutes; the timer starts together for all participants.</li><li>Maximum 3 trades; buy and sell sides allowed per platform rules.</li><li>Every trade needs a clear entry price, stop loss and target.</li><li>No new trade after time ends; only trades inside the 1-hour window count.</li></ul><div class="model">Marks are not awarded on profit and loss alone. A disciplined trader with controlled loss and strong process may outscore a trader with random profits.</div></div>
+<div class="card"><h2>Judges’ scoresheet (50 marks)</h2>${cr.map(c=>`<div class="tr"><span>${c[0]}<br><span class="mu" style="font-size:12px">${c[2]}</span></span><span><input type="number" class="ms" min="0" max="${c[1]}" style="width:64px;padding:6px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx)" oninput="ms(this)"> / ${c[1]}</span></div>`).join("")}<div style="margin-top:10px">Total: <span class="big" id="tot">0</span> / 50</div></div>
+<div class="row"><button onclick="home()">← All sections</button></div>`;scrollTo(0,0)}
+let LOGO="",BR={sig:"",sigT:""};
+function certExtra(dt){const tx=(x,y,sz,t,a="start",e="",f="#6b6a64")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="Georgia,serif" font-size="${sz}" fill="${f}" ${e}>${t}</text>`;let o="";
+if(LOGO)o+=`<image href="${LOGO}" x="56" y="48" width="64" height="64" preserveAspectRatio="xMidYMid meet"/>`;
+try{if(typeof qrcode=="function"){const q=qrcode(0,"M");q.addData("SOLID ADVICE|"+cid+"|"+name+"|"+(res?res.p+"%":"participation"));q.make();const n=q.getModuleCount(),c=76/(n+2);o+=`<rect x="56" y="420" width="76" height="76" fill="#fff"/>`;for(let r=0;r<n;r++)for(let j=0;j<n;j++)if(q.isDark(r,j))o+=`<rect x="${(56+(j+1)*c).toFixed(2)}" y="${(420+(r+1)*c).toFixed(2)}" width="${(c+.3).toFixed(2)}" height="${(c+.3).toFixed(2)}" fill="#1c1c1a"/>`}}catch(e){}
+return o+tx(56,512,11,"ID: "+cid)+tx(400,500,14,dt,"middle")+`<line x1="560" y1="486" x2="740" y2="486" stroke="#6b6a64"/>`+tx(650,478,18,esc(BR.sig),"middle",'font-style="italic"',"#1c1c1a")+tx(650,503,12,esc(BR.sigT||"Authorised Signatory"),"middle")}
+async function loadBrand(){try{const db=await claude.use("db");if(!db)return;const s=await db.doc("config/brand").get();if(s.exists){const d=s.data();LOGO=d.logo||"";BR={sig:d.sig||"",sigT:d.sigT||""};logoEl()}}catch(e){}}
+function logoEl(){const l=document.querySelector(".logo");if(LOGO&&l)l.innerHTML=`<img src="${LOGO}" alt="" style="width:100%;height:100%;border-radius:10px;object-fit:cover">`}
+async function saveBrand(){const m=document.getElementById("bm"),f=document.getElementById("lg").files[0];let logo=LOGO;
+try{if(f)logo=await new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const s=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);ok(c.toDataURL("image/png"))};im.onerror=no;im.src=URL.createObjectURL(f)});
+const sig=document.getElementById("sg").value.trim(),sigT=document.getElementById("st2").value.trim(),db=await claude.use("db");await db.doc("config/brand").set({logo,sig,sigT});LOGO=logo;BR={sig,sigT};logoEl();m.textContent="Saved. Logo and signatory now appear on new certificates."}catch(e){m.textContent="Could not save branding."}}
+function vfy(){const id=document.getElementById("vid").value.trim().toUpperCase(),r=RR.find(x=>x.cid===id),o=document.getElementById("vr");o.innerHTML=r?`<b style="color:var(--ok)">Valid</b> · ${esc(r.name)} · ${esc(r.secT)} · ${r.p==null?"written":esc(r.sc+"/"+r.n+" ("+r.p+"%)")} · ${new Date(r.ts).toLocaleDateString()}`:'<b style="color:var(--no)">No record found</b>'}
+async function admin(){app.innerHTML="<p>Loading…</p>";try{const db=await claude.use("db");RR=(await db.collection("results").get()).docs.map(d=>d.data())}catch(e){app.innerHTML='<p>Could not load results.</p><button onclick="home()">Back</button>';return}
+RR.sort((a,b)=>b.ts-a.ts);const sc=RR.filter(r=>r.p!=null),avg=sc.length?Math.round(sc.reduce((a,r)=>a+r.p,0)/sc.length):0,ppl=new Set(RR.map(r=>(r.name||"").toLowerCase()+"|"+(r.ct||""))).size,top=sc.slice().sort((a,b)=>b.p-a.p||(a.secs||0)-(b.secs||0)).slice(0,10),
+bs=Object.keys(SEC).filter(i=>SEC[i].q).map(id=>{const x=RR.filter(r=>r.sec==id),m=x.filter(r=>r.p!=null);return{id,n:x.length,a:m.length?Math.round(m.reduce((s,r)=>s+r.p,0)/m.length):null}});
+app.innerHTML=`<div class="hero"><h1>Organiser dashboard</h1><div style="opacity:.9">Submissions, rankings and branding</div></div><div class="row" style="justify-content:flex-start;flex-wrap:wrap"><button onclick="home()">← Back</button><button class="p" onclick="csv()">Download CSV</button></div>
+<div class="sum" style="gap:10px;margin-top:12px">${[["Attempts",RR.length],["Participants",ppl],["Avg score",avg+"%"],["Top score",(top[0]?top[0].p:0)+"%"]].map(([l,v])=>`<div class="card" style="flex:1;margin:0;text-align:center;padding:12px 6px"><div class="big" style="font-size:24px">${v}</div><div class="mu" style="font-size:12px">${l}</div></div>`).join("")}</div>
+<div class="eyebrow">Average score by section</div><div class="card">${bs.map(x=>`<div class="tr"><span>${SEC[x.id].t}</span><span>${x.a===null?"–":x.a+"%"} · ${x.n} attempts</span></div><div class="bar" style="margin:2px 0 10px"><div style="width:${x.a||0}%"></div></div>`).join("")}</div>
+<div class="eyebrow">Leaderboard (MCQ sections)</div><div class="card" style="overflow-x:auto"><table class="tb"><tr><th>#</th><th>Name</th><th>Section</th><th>Score</th><th>Time</th></tr>${top.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.name)}</td><td>${esc(r.secT)}</td><td>${esc(r.sc+"/"+r.n)} (${r.p}%)</td><td>${fmt(r.secs||0)}</td></tr>`).join("")||"<tr><td>No MCQ attempts yet</td></tr>"}</table></div>
+<div class="eyebrow">Verify a certificate</div><div class="card"><input type="text" id="vid" placeholder="Certificate ID, e.g. SA-XXXXXX"><div class="row" style="justify-content:flex-start"><button onclick="vfy()">Verify</button></div><div id="vr" class="mu"></div></div>
+<div class="eyebrow">Branding</div><div class="card"><label class="mu">Logo (PNG or JPG)</label><input type="file" id="lg" accept="image/*"><input type="text" id="sg" value="${esc(BR.sig)}" placeholder="Signatory name" style="margin-top:8px"><input type="text" id="st2" value="${esc(BR.sigT)}" placeholder="Signatory title, e.g. Director" style="margin-top:8px"><div class="row" style="justify-content:flex-start"><button class="p" onclick="saveBrand()">Save branding</button></div><div id="bm" class="mu"></div></div>
+<div class="eyebrow">All submissions</div><div class="card" style="overflow-x:auto"><table class="tb"><tr><th>Name</th><th>Class</th><th>Contact</th><th>Section</th><th>Score</th><th>%</th><th>Date</th><th>ID</th></tr>${RR.map(r=>`<tr><td>${esc(r.name)}</td><td>${esc(r.cl)}</td><td>${esc(r.ct)}</td><td>${esc(r.secT)}</td><td>${r.sc===null?"written":esc(r.sc+"/"+r.n)}</td><td>${r.p===null?"-":esc(r.p)}</td><td>${new Date(r.ts).toLocaleDateString()}</td><td>${esc(r.cid)}</td></tr>`).join("")}</table></div>`;scrollTo(0,0)}
+let PRE="";
+const DN=()=>{try{return JSON.parse(localStorage.getItem("toyd")||"[]")}catch(e){return[]}};
+const markDone=id=>{try{const d=DN();if(!d.includes(id)){d.push(id);localStorage.setItem("toyd",JSON.stringify(d))}}catch(e){}};
+function fieldErr(id,m){document.querySelectorAll(".err").forEach(x=>x.remove());const e=document.getElementById(id);if(!e)return;e.style.borderColor="var(--no)";const d=document.createElement("div");d.className="err";d.setAttribute("role","alert");d.textContent=m;e.insertAdjacentElement("afterend",d);e.focus()}
+function ask(msg,ok="OK"){return new Promise(r=>{const o=document.createElement("div");o.className="ov";o.setAttribute("role","dialog");o.setAttribute("aria-modal","true");o.innerHTML=`<div class="md"><p style="margin:0 0 16px">${esc(msg)}</p><div class="row" style="margin:0"><button id="mn">Cancel</button><button class="p" id="my">${esc(ok)}</button></div></div>`;document.body.appendChild(o);const d=v=>{o.remove();r(v)};o.querySelector("#mn").onclick=()=>d(false);o.querySelector("#my").onclick=()=>d(true);o.querySelector("#my").focus()})}
+async function quit(){if(await ask("Leave this test? Your progress will be lost.","Leave")){clearInterval(tm);home()}}
+async function finish(auto){if(done)return;const un=A.filter(a=>a===""||a===-1).length,fg=fl.filter(Boolean).length;if(!auto&&!(await ask(un||fg?`${un} unanswered and ${fg} flagged. Submit anyway?`:"Submit your answers?","Submit")))return;clearInterval(tm);used=MIN[k]*60-Math.max(left,0);done=true;markDone(k);cid="SA-"+Date.now().toString(36).toUpperCase().slice(-5)+Math.random().toString(36).slice(2,5).toUpperCase();res=null;if(!SEC[k].w){const sc=A.filter((a,j)=>a===Q[j].a).length,p=Math.round(sc/Q.length*100);res={sc,p};save({id:k,nm:name,sc,t:Q.length,p,d:Date.now()});submit(sc)}else submit(null);draw()}
+function brief(id){const s=SEC[id],n=s.q.length;app.innerHTML=`<div class="hero"><div class="chips" style="margin:0"><span>${s.n?"Section "+s.n:"Final round"}</span></div><h1>${s.t}</h1><div style="opacity:.9">${s.d}</div></div>
+<div class="card"><div class="facts"><div><b>${n}</b>Questions</div><div><b>${MIN[id]}</b>Minutes</div><div><b>${s.w?"Self":"1"}</b>${s.w?"assessed":"mark each"}</div><div><b>${s.w?"Written":"MCQ"}</b>Format</div></div></div>
+<div class="card"><h2>Before you begin</h2><ul style="padding-left:20px;margin:0;line-height:1.7"><li>The timer starts when you press Begin and cannot be paused.</li><li>${s.w?"Write clear answers in your own words. Model points are shown after you submit.":"No negative marking. Choose the most appropriate answer."}</li><li>Flag questions to revisit them, and use the number grid to jump around.</li><li>The test submits automatically when time ends.</li></ul></div>
+<div class="row"><button onclick="home()">← Back</button><button class="p" onclick="go()">Begin test</button></div>`;scrollTo(0,0)}
+document.onkeydown=e=>{if(!k||done||SEC[k].w||/TEXTAREA|INPUT/.test(e.target.tagName))return;const x="1234abcd".indexOf(e.key.toLowerCase());if(x>=0){A[i]=x%4;draw()}else if(e.key=="ArrowRight"&&i<Q.length-1){i++;draw()}else if(e.key=="ArrowLeft"&&i>0){i--;draw()}};
+home();loadBrand();
+</script></body></html>
